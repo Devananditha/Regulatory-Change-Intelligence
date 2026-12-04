@@ -1,0 +1,1 @@
+"""RegDiff-MCP applications package."""
