@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RegDiff — Regulatory Change Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/ui/styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-block">
+        <div class="brand-mark">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <h1>RegDiff</h1>
+        </div>
+        <p class="brand-subtitle">Regulatory Change Intelligence</p>
+      </div>
+
+      <div class="status-controls">
+        <div id="health-pill" class="pill pill-neutral">
+          <span class="status-dot dot-neutral"></span>
+          <span>Checking System…</span>
+        </div>
+        <div id="audit-pill" class="pill pill-neutral">Audit Trail: —</div>
+
+        <div class="role-switcher" aria-label="Active workspace role">
+          <label for="role-preset">Role</label>
+          <select id="role-preset">
+            <option value="officer">Compliance Officer</option>
+            <option value="analyst">Analyst</option>
+          </select>
+          <button
+            id="toggle-key-btn"
+            class="icon-btn"
+            type="button"
+            title="Show or edit API key"
+            aria-label="Show or edit API key"
+            aria-expanded="false"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="7.5" cy="15.5" r="5.5"></circle>
+              <path d="m21 2-9.6 9.6"></path>
+              <path d="m15.5 7.5 3 3L22 7l-3-3"></path>
+            </svg>
+          </button>
+          <input
+            id="api-key-input"
+            class="key-input hidden"
+            type="password"
+            value="regdiff-officer-dev-key"
+            placeholder="API Key"
+            aria-label="API Key"
+          />
+        </div>
+
+        <button id="refresh-btn" class="btn btn-secondary" type="button">Refresh</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="toolbar">
+      <div class="toolbar-copy">
+        <h2>Compliance Review Workspace</h2>
+        <p>Review verified regulatory changes, compare internal policy redlines, and approve updates before anything is published.</p>
+      </div>
+      <div class="toolbar-actions">
+        <button id="toggle-analyze-btn" class="btn btn-emerald" type="button">+ Analyze New Circular</button>
+      </div>
+    </section>
+
+    <section id="analyze-panel" class="card analyze-panel hidden">
+      <div class="panel-top">
+        <div>
+          <span class="eyebrow">Quick-Test Scenarios</span>
+          <h3>Analyze New Circular</h3>
+          <p class="muted">Select a pre-built regulatory scenario below to run an instant end-to-end assessment, or expand the source comparison to paste custom circular text.</p>
+        </div>
+        <button id="close-analyze-btn" class="btn btn-ghost" type="button">Close</button>
+      </div>
+
+      <div id="scenario-cards" class="scenario-grid">
+        <div class="empty-state">Loading scenarios…</div>
+      </div>
+
+      <div class="analyze-controls-bar">
+        <div class="control-group">
+          <label for="entity-select">Entity Profile</label>
+          <select id="entity-select">
+            <option value="default_fintech">FinBridge Payments (Tier 2)</option>
+            <option value="tier1_partner_bank">Apex Horizon Commercial Bank (Tier 1)</option>
+            <option value="nbfc_lending_arm">FinBridge Credit NBFC (Middle Layer)</option>
+          </select>
+        </div>
+        <div class="control-actions">
+          <button id="toggle-raw-texts-btn" class="btn btn-secondary" type="button">Show Circular Text</button>
+          <button id="run-analyze-btn" class="btn btn-emerald" type="button">Analyze Policy Impact</button>
+        </div>
+      </div>
+
+      <div id="raw-text-wrap" class="raw-text-wrap hidden">
+        <div class="diff-input-grid">
+          <div class="input-col">
+            <label for="old-text-input">Previous Circular Version</label>
+            <textarea id="old-text-input" rows="8" placeholder="Paste previous regulatory circular text…"></textarea>
+          </div>
+          <div class="input-col">
+            <label for="new-text-input">Amended Circular Version</label>
+            <textarea id="new-text-input" rows="8" placeholder="Paste amended regulatory circular text…"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div id="analyze-status" class="status-banner hidden"></div>
+    </section>
+
+    <section class="workspace-grid">
+      <aside class="card queue-card">
+        <div class="card-header">
+          <div>
+            <h3>Approval Queue</h3>
+            <p class="muted small">Awaiting sign-off</p>
+          </div>
+          <span id="pending-count" class="count-badge tabular">0</span>
+        </div>
+        <div id="pending-list" class="pending-list">
+          <div class="empty-state">No pending items right now. Click <strong>+ Analyze New Circular</strong> to run a scenario.</div>
+        </div>
+      </aside>
+
+      <article id="detail-pane" class="card detail-card">
+        <div class="empty-state">
+          <p class="empty-title">No Policy Review Selected</p>
+          <p class="muted">Choose a pending item from the Approval Queue or click <strong>+ Analyze New Circular</strong> to test a regulatory change scenario.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="card audit-card">
+      <div class="card-header">
+        <div>
+          <h3>Decision History</h3>
+          <p class="muted">All recorded decisions are cryptographically verified.</p>
+        </div>
+        <div class="audit-actions">
+          <button id="toggle-crypto-btn" class="btn btn-ghost" type="button" aria-expanded="false">View Verification Details</button>
+          <button id="verify-chain-btn" class="btn btn-secondary" type="button">Re-verify Trail</button>
+        </div>
+      </div>
+
+      <div id="crypto-details-bar" class="crypto-details-bar hidden"></div>
+
+      <div class="table-wrap">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Decision</th>
+              <th>Reviewer</th>
+              <th>Policy Item</th>
+              <th>Status</th>
+              <th class="crypto-col hidden">Seq</th>
+              <th class="crypto-col hidden">Prev Hash</th>
+              <th class="crypto-col hidden">Entry Hash</th>
+            </tr>
+          </thead>
+          <tbody id="audit-tbody">
+            <tr><td colspan="5" class="muted">No decisions recorded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/ui/app.js"></script>
+</body>
+</html>
