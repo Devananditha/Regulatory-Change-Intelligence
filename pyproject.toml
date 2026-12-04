@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "regdiff-mcp"
+version = "0.1.0"
+description = "Regulatory & Policy Change-Impact Engine with Deterministic Diffing, Isolated MCP Servers, Adversarial Critic, and Durable HITL"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "langgraph>=0.2.0",
+    "langgraph-checkpoint-postgres>=2.0.0",
+    "mcp>=1.0.0",
+    "pydantic>=2.7.0",
+    "psycopg[binary,pool]>=3.1.18",
+    "qdrant-client>=1.11.0",
+    "rank-bm25>=0.2.2",
+    "sentence-transformers>=3.0.0",
+    "pymupdf>=1.24.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.27.0",
+    "ruff>=0.6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["apps*", "engine*", "mcp_servers*", "evals*", "scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

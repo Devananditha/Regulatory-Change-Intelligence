@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Environment & local secrets
+.env
+.env.local
+
+# Local database dumps & Qdrant volumes
+*.dump
+*.sql.gz
+*.sqlite
+*.db
+pgdata/
+postgres_data/
+qdrant_data/
+qdrant_storage/
+
+# Testing & linting
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Runtime artifacts
+artifacts/
